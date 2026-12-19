@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A student food discovery project inspired by Zomato.">
+  <title>Zomato | Food discovery demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav wrap">
+      <a class="brand" href="#" aria-label="Zomato home"><span class="brand-icon" aria-hidden="true">z</span>zomato</a>
+      <nav aria-label="Main navigation">
+        <button class="nav-link active" id="exploreNav">Explore</button>
+        <button class="nav-link" id="savedNav">Saved <span id="savedCount">0</span></button>
+        <button class="nav-link cart-link" id="cartNav">Basket <span id="cartCount">0</span></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner wrap">
+        <p class="eyebrow light"><span></span> YOUR FOOD DISCOVERY HUB</p>
+        <h1>Discover great food<br>near you.</h1>
+        <p class="hero-sub">Find your next favorite restaurant, one craving at a time.</p>
+        <form id="searchForm" class="search-bar">
+          <label class="city-field"><span class="pin" aria-hidden="true">●</span><span class="sr-only">City</span>
+            <select id="city"><option>New Delhi</option><option>Mumbai</option><option>Bengaluru</option></select>
+          </label>
+          <label class="query-field"><span aria-hidden="true">⌕</span><span class="sr-only">Search restaurants or cuisines</span>
+            <input id="query" placeholder="Search restaurants or cuisines" autocomplete="off">
+          </label>
+          <button class="primary" type="submit">Search</button>
+        </form>
+      </div>
+    </section>
+    <section class="wrap content" id="explore">
+      <div class="section-heading"><div><p class="eyebrow"><span></span> EXPLORE THE MENU</p><h2>Popular cuisines</h2></div></div>
+      <div class="cuisine-grid" id="cuisines"></div>
+      <section class="restaurants-section" aria-labelledby="restaurantTitle">
+        <div class="section-heading restaurant-heading">
+          <div><p class="eyebrow"><span></span> LOCAL PICKS</p><h2 id="restaurantTitle">Restaurants in New Delhi</h2></div>
+          <label class="sort-label">Sort by
+            <select id="sort"><option value="default">Recommended</option><option value="rating">Top rated</option><option value="price">Price: low to high</option></select>
+          </label>
+        </div>
+        <div class="filters" aria-label="Restaurant filters">
+          <button class="chip selected" data-filter="All">All</button>
+          <button class="chip" data-filter="Top rated">Top rated</button>
+          <button class="chip" data-filter="Vegetarian">Vegetarian</button>
+        </div>
+        <p id="resultInfo" class="result-info" aria-live="polite"></p>
+        <div class="restaurant-grid" id="restaurants"></div>
+      </section>
+    </section>
+  </main>
+  <footer><div class="wrap"><strong>zomato</strong><p>Student project · Food discovery demo · Sample restaurant data</p></div></footer>
+  <dialog id="modal"><div class="modal-content"><button id="closeModal" class="close" aria-label="Close dialog">×</button><div id="modalBody"></div></div></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
